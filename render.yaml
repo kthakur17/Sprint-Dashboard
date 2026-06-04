@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: sprint-dashboard
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: AZDO_ORG
+        value: workpulse
+      - key: AZDO_PROJECT
+        value: Workpulse Agile
+      - key: DEVELOPER_NAME
+        value: Kunal Singh
+      - key: POINTS_FIELD
+        value: Custom.DevPoints
+      - key: QA_POINTS_FIELD
+        value: Custom.QAPoints
+      - key: STORY_TYPE
+        value: User Story
+      - key: DELIVERED_STATES
+        value: UAT,Development Done,Closed,Done,Testing,Testing Done,Ready for UAT
+      # Secrets — set these in the Render dashboard (sync: false keeps them out of git).
+      - key: AZDO_PAT
+        sync: false
+      - key: DASHBOARD_USER
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
