@@ -19,13 +19,16 @@ app.use(express.json());
 
 // Optional Basic Auth — active only when DASHBOARD_PASSWORD is set (production).
 // Left unset in local dev so the app stays open on localhost.
-const DASH_USER = process.env.DASHBOARD_USER || "admin";
-const DASH_PASS = process.env.DASHBOARD_PASSWORD || "";
+const DASH_USER = (process.env.DASHBOARD_USER || "admin").trim();
+const DASH_PASS = (process.env.DASHBOARD_PASSWORD || "").trim();
 if (DASH_PASS) {
   app.use((req, res, next) => {
     const [scheme, encoded] = (req.headers.authorization || "").split(" ");
     if (scheme === "Basic" && encoded) {
-      const [user, pass] = Buffer.from(encoded, "base64").toString().split(":");
+      const decoded = Buffer.from(encoded, "base64").toString();
+      const idx = decoded.indexOf(":");
+      const user = decoded.slice(0, idx);
+      const pass = decoded.slice(idx + 1); // split on FIRST colon only — passwords may contain ':'
       if (user === DASH_USER && pass === DASH_PASS) return next();
     }
     res.set("WWW-Authenticate", 'Basic realm="Sprint Dashboard"');
